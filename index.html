@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debate Practice Room</title>
+<meta name="description" content="Practice competitive debating with motion draws, prep and speech timers, AI adjudication, and progress tracking.">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mute:#6b665d;--line:#e2ddd3;--acc:#1f4e79;--accInk:#fff;--gov:#1f6b4a;--opp:#9a3b2a;--warn:#b4531a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1e2126;--ink:#ece8e1;--mute:#9b968c;--line:#31353b;--acc:#7fb0e0;--accInk:#10151a;--gov:#6fcf9f;--opp:#f0907b;--warn:#f0a15f}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1e2126;--ink:#ece8e1;--mute:#9b968c;--line:#31353b;--acc:#7fb0e0;--accInk:#10151a;--gov:#6fcf9f;--opp:#f0907b;--warn:#f0a15f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1060px;margin:0 auto}
+.side{padding:18px 12px;border-right:1px solid var(--line)}
+.sidein{position:sticky;top:14px;display:flex;flex-direction:column;gap:6px}
+.brand{font:700 1.1rem system-ui,sans-serif;margin:2px 4px 10px}
+.navb{width:100%;text-align:left}
+.sidenote{font:.78rem/1.4 system-ui,sans-serif;color:var(--mute);margin:12px 4px 0}
+main{padding:18px 16px 60px;min-width:0}
+.bk{border-top:1px solid var(--line);padding:12px 0}
+.bkM{font-size:1.02rem;margin-bottom:4px}
+.bk .row{margin-top:8px}
+.bk button{padding:6px 10px;font-size:.82rem}
+select{font:inherit;font-size:.9rem;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+@media (max-width:720px){.shell{display:block}.side{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}.sidein{position:static;flex-direction:row;overflow-x:auto;align-items:center}.brand{display:none}.navb{width:auto;white-space:nowrap}.sidenote{display:none}}
+h1{font-size:1.5rem;margin:6px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.95rem}
+nav{display:flex;gap:8px;margin-bottom:16px}
+nav button{flex:1}
+button{font:inherit;font-family:system-ui,sans-serif;font-size:.95rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer}
+button.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:600}
+button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.motion{font-size:1.3rem;line-height:1.4;margin:8px 0 12px}
+.badge{display:inline-block;font:600 .8rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid currentColor}
+.gov{color:var(--gov)}.opp{color:var(--opp)}
+.theme{font:.8rem system-ui,sans-serif;color:var(--mute);margin-left:8px}
+.timer{font:600 3.4rem/1 ui-monospace,Menlo,monospace;text-align:center;margin:10px 0}
+.timer.over{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea,input[type=text]{width:100%;font:inherit;font-size:.95rem;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+.hint{color:var(--mute);font:.85rem system-ui,sans-serif}
+.themes{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.themes button{padding:5px 10px;font-size:.8rem;border-radius:99px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sc b{display:block;font:700 1.6rem system-ui,sans-serif}
+.sc span{font:.8rem system-ui,sans-serif;color:var(--mute)}
+ul{padding-left:20px;margin:6px 0}
+h3{margin:14px 0 4px;font-size:1rem}
+.hist{border-top:1px solid var(--line);padding:10px 0}
+.hist summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.chartwrap{overflow-x:auto}
+.info{border-left:3px solid var(--acc);background:var(--bg);padding:10px 12px;border-radius:0 10px 10px 0;margin:0 0 12px;font:.9rem/1.5 system-ui,sans-serif}.info b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}.hidden{display:none}
+.err{color:var(--warn);font:.9rem system-ui,sans-serif}
+a{color:var(--acc)}
+
+.authbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;font: .9rem system-ui,sans-serif}
+.authbar input{width:auto;min-width:150px;flex:1}
+.authstatus{color:var(--mute);font-size:.82rem}
+@media(max-width:520px){.authbar input{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><div class="sidein">
+<div class="brand">🎙️ Debate Room</div>
+<button class="navb on" data-t="P">Practice</button>
+<button class="navb" data-t="M">Mock debate</button>
+<button class="navb" data-t="G">Progress</button>
+<button class="navb" data-t="B">Motion bank</button>
+<div class="sidenote">Practice: solo speech, judged.<br>Mock debate: random motion for your group.</div>
+</div></aside>
+<main>
+<h1>Debate Practice Room</h1>
+<p class="sub">Draw a motion, prep for 30 minutes, speak for 7:20, get judged.</p>
+<div class="authbar" id="authbar">
+  <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address">
+  <input id="authPassword" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password">
+  <button class="pri" id="btnSignIn">Sign in</button><button id="btnSignUp">Create account</button>
+  <button id="btnSignOut" class="hidden">Sign out</button>
+  <span class="authstatus" id="authStatus">Sign in to sync your practice history across devices. You can also practise without an account.</span>
+</div>
+
+<section id="viewP">
+  <div id="stDraw" class="card">
+    <div class="hint">Filter by theme (optional)</div>
+    <div class="themes" id="themeBar"></div>
+    <div class="row"><button class="pri" id="btnDraw">Draw a motion</button></div>
+    <p class="hint" style="margin-top:12px">Want motions from <a href="https://debatedata.io/?dateFrom=1981&dateTo=2026" target="_blank" rel="noopener">debatedata.io</a>? Paste one below and I’ll assign you a side.</p>
+    <div class="row"><input type="text" id="custom" placeholder="This House would…" style="flex:1"><button id="btnCustom">Use it</button></div><input type="text" id="customInfo" placeholder="Info slide (optional)" style="margin-top:8px">
+  </div>
+
+  <div id="stMotion" class="card hidden">
+    <span class="badge" id="sideBadge"></span><span class="theme" id="themeLbl"></span>
+    <div class="motion" id="motionTxt"></div><div class="info hidden" id="info1"></div>
+    <div class="row">
+      <button class="pri" id="btnPrep">Start 30:00 prep</button>
+      <button id="btnRedraw">Redraw</button>
+      <button id="btnSkipPrep">Skip prep, go to speech</button>
+    </div>
+  </div>
+
+  <div id="stPrep" class="card hidden">
+    <div class="info hidden" id="info3"></div><div class="hint">Prep time remaining</div>
+    <div class="timer" id="prepClock">30:00</div>
+    <div class="hint">Structure: framing and burdens, 2 to 3 arguments (claim, mechanism, impact), then anticipated rebuttal.</div>
+    <textarea id="notes" placeholder="Your prep notes…"></textarea>
+    <div class="row" style="margin-top:10px"><button class="pri" id="btnToSpeech">Ready, start speech</button><button id="btnPausePrep">Pause</button></div>
+  </div>
+
+  <div id="stSpeech" class="card hidden">
+    <span class="badge" id="sideBadge2"></span>
+    <div class="motion" id="motionTxt2" style="font-size:1.05rem"></div><div class="info hidden" id="info2"></div>
+    <div class="timer" id="spClock">0:00</div>
+    <div class="hint" id="spHint" style="text-align:center">Target 7:20. Flash at 7:00. Keep going past it only to finish your sentence.</div>
+    <div class="row" style="justify-content:center;margin:10px 0">
+      <button class="pri" id="btnSpStart">Start speaking</button>
+      <button id="btnMic" class="hidden">Mic: off</button>
+    </div>
+    <div class="hint">Your speech, as text. Speak aloud and use the mic to transcribe, or type or paste it. The judge reads this.</div>
+    <textarea id="transcript" style="min-height:220px" placeholder="Transcript appears here…"></textarea>
+    <div class="row" style="margin-top:10px"><button class="pri" id="btnJudge">Finish and judge me</button></div>
+    <div class="err" id="judgeErr"></div>
+  </div>
+
+  <div id="stResult" class="card hidden"></div>
+</section>
+
+<section id="viewG" class="hidden">
+  <div id="progress"></div>
+</section>
+
+<section id="viewM" class="hidden">
+  <div class="card">
+    <h3 style="margin-top:0">Mock debate motion</h3>
+    <p class="hint">Draw a random motion for your group’s mock. No side is assigned here, since your chamber decides positions.</p>
+    <div class="row"><select id="mockSel"></select><button class="pri" id="btnMock">Draw a motion</button></div>
+  </div>
+  <div class="card hidden" id="mockBox">
+    <span class="theme" id="mockThemeLbl" style="margin-left:0"></span>
+    <div class="motion" id="mockMotion"></div>
+    <div class="info hidden" id="mockInfo"></div>
+    <div class="row"><button id="btnMockAgain">Redraw</button><button id="btnMockCopy">Copy motion and info slide</button></div>
+  </div>
+</section>
+
+<section id="viewB" class="hidden">
+  <div class="card">
+    <h3 style="margin-top:0">Motion bank</h3>
+    <div class="row"><input type="text" id="bankSearch" placeholder="Search motions…" style="flex:1;min-width:160px"><select id="bankSel"></select></div>
+    <div class="hint" id="bankCount" style="margin-top:8px"></div>
+    <div id="bankList"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Add motions</h3>
+    <p class="hint">Copy motions from <a href="https://debatedata.io/?dateFrom=1981&dateTo=2026" target="_blank" rel="noopener">debatedata.io</a> or from your tournaments. They are saved in this browser and also join the random draws.</p>
+    <input type="text" id="addM" placeholder="This House would…">
+    <input type="text" id="addT" placeholder="Theme (optional, e.g. Politics)" style="margin-top:8px">
+    <input type="text" id="addI" placeholder="Info slide (optional)" style="margin-top:8px">
+    <div class="row" style="margin-top:8px"><button class="pri" id="btnAdd">Add motion</button></div>
+    <h3>Bulk add</h3>
+    <p class="hint">One motion per line. Optional info slide after a | symbol.</p>
+    <textarea id="bulk" style="min-height:90px" placeholder="This House would ban zoos | Zoos here means…"></textarea>
+    <div class="row" style="margin-top:8px"><button id="btnBulk">Add all lines</button><span class="hint" id="addMsg"></span></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script>
+/* Supabase account + cloud sync. Local browser storage remains the offline fallback. */
+(function(){
+  var cfg=window.DEBATE_ROOM_CONFIG||{};
+  var client=null;
+  if(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR_')){
+    client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+  }
+  window.debateCloud={client:client,user:null,ready:Promise.resolve(),save:function(){
+    if(!client||!this.user)return;
+    var payload={user_id:this.user.id,history:JSON.parse(localStorage.getItem('debatePracticeV1')||'[]'),custom_motions:JSON.parse(localStorage.getItem('debateBankV1')||'[]'),updated_at:new Date().toISOString()};
+    client.from('debate_user_data').upsert(payload,{onConflict:'user_id'}).then(function(r){if(r.error)console.warn('Cloud save failed',r.error.message)});
+  }};
+  var $id=function(id){return document.getElementById(id)};
+  function status(t){var e=$id('authStatus');if(e)e.textContent=t}
+  function refresh(){var signed=!!window.debateCloud.user;$id('btnSignIn').classList.toggle('hidden',signed);$id('btnSignUp').classList.toggle('hidden',signed);$id('btnSignOut').classList.toggle('hidden',!signed);$id('authEmail').classList.toggle('hidden',signed);$id('authPassword').classList.toggle('hidden',signed);}
+  async function pull(){if(!client||!window.debateCloud.user)return;var r=await client.from('debate_user_data').select('history,custom_motions').eq('user_id',window.debateCloud.user.id).maybeSingle();if(r.error){status('Signed in, but cloud sync is unavailable. Check your database setup.');return}if(r.data){localStorage.setItem('debatePracticeV1',JSON.stringify(r.data.history||[]));localStorage.setItem('debateBankV1',JSON.stringify(r.data.custom_motions||[]));if(typeof window.renderProgress==='function')window.renderProgress();if(typeof window.renderBank==='function')window.renderBank();status('Signed in as '+window.debateCloud.user.email+' · cloud sync on')}else{window.debateCloud.save();status('Signed in as '+window.debateCloud.user.email+' · cloud sync on')}}
+  async function auth(action){if(!client){status('Add your Supabase URL and anon key to config.js, then reload.');return}var email=$id('authEmail').value.trim(),password=$id('authPassword').value;if(!email||!password){status('Enter your email and password.');return}status('Please wait…');var r=action==='signup'?await client.auth.signUp({email:email,password:password}):await client.auth.signInWithPassword({email:email,password:password});if(r.error){status(r.error.message);return}window.debateCloud.user=r.data.session&&r.data.session.user||null;refresh();if(action==='signup'&&!r.data.session){status('Check your email to confirm your account, then sign in.');return}await pull()}
+  document.addEventListener('DOMContentLoaded',function(){if(!$id('authbar'))return;if(!client){status('Cloud accounts are not configured yet. You can practise locally; follow the setup guide to enable accounts.');$id('btnSignIn').onclick=function(){status('Configure Supabase in config.js first.')};$id('btnSignUp').onclick=function(){status('Configure Supabase in config.js first.')};return}
+    $id('btnSignIn').onclick=function(){auth('signin')};$id('btnSignUp').onclick=function(){auth('signup')};$id('btnSignOut').onclick=async function(){await client.auth.signOut();window.debateCloud.user=null;refresh();status('Signed out. Your local browser data is still available.')};
+    window.debateCloud.ready=client.auth.getSession().then(async function(r){window.debateCloud.user=r.data.session&&r.data.session.user||null;refresh();if(window.debateCloud.user)await pull();else status('Sign in to sync your practice history across devices.');});
+    client.auth.onAuthStateChange(function(event,session){if(event==='SIGNED_IN'){window.debateCloud.user=session.user;refresh();pull()}if(event==='SIGNED_OUT'){window.debateCloud.user=null;refresh()}});
+  });
+})();
+var MOTIONS=[
+["Politics","This House would abolish compulsory voting where it exists","In some countries, such as Australia and Belgium, citizens are legally required to turn up at a polling station and are fined if they do not. Voters can still submit a blank or spoilt ballot. The motion applies to all countries that currently have such a rule, so abolition means voting becomes optional."],
+["Politics","This House would introduce a lottery-selected citizens’ assembly with legislative veto power","A citizens’ assembly is a group of ordinary people picked at random (like a jury), roughly matched to the population by age, gender, region and background. In this model, the assembly would be able to block laws passed by the elected parliament, but could not write its own laws. Members serve fixed terms and are paid."],
+["Politics","This House believes that democracies should ban political donations from individuals and corporations"],
+["Politics","This House would lower the voting age to 16"],
+["Politics","This House regrets the rise of populist outsider candidates"],
+["Economics","This House would introduce a universal basic income","A universal basic income (UBI) is a regular cash payment given to every adult citizen, whether rich or poor, employed or not, with no conditions attached. Assume it is set at a level that covers basic living costs and replaces many existing welfare benefits, and is funded mainly through higher taxes."],
+["Economics","This House believes that developing countries should prioritise industrialisation over services-led growth","Industrialisation means building up manufacturing (factories, exports of goods). Services-led growth means growing sectors like IT outsourcing, finance, tourism and call centres, as India has done. Governments choose between them through where they put subsidies, infrastructure, education spending and trade policy. The motion is about which one a government should actively prioritise."],
+["Economics","This House would cap executive pay at a fixed multiple of the lowest-paid worker"],
+["Economics","This House would ban unpaid internships"],
+["Economics","This House believes that the gig economy has done more harm than good to workers","The gig economy means work arranged through apps and platforms such as Uber, Deliveroo or Swiggy. Workers are usually classed as independent contractors, so they set their own hours but typically do not get a minimum wage, paid leave, sick pay or employer-provided insurance."],
+["Technology","This House would ban the use of facial recognition by police"],
+["Technology","This House believes that social media companies should be legally liable for harmful content on their platforms"],
+["Technology","This House would ban the development of artificial general intelligence without international licensing","Artificial general intelligence (AGI) means an AI system that can perform most intellectual tasks as well as or better than a human, across many fields, unlike today’s tools built for specific jobs. Under this motion, an international body would grant licences, and developing AGI without one would be illegal in all signatory states, with penalties for companies and governments."],
+["Technology","This House would allow AI systems to make binding sentencing recommendations in courts"],
+["Technology","This House regrets the rise of algorithmic recommendation feeds","Algorithmic feeds (TikTok’s For You page, YouTube recommendations, Instagram Reels) use data on what you watch, like and linger on to choose what to show you next, rather than showing posts only from accounts you follow in time order. The motion compares the world with these feeds to one where platforms mostly show chronological content from people you follow."],
+["Education","This House would abolish standardised testing for university admissions","Standardised tests are national or common entrance exams, such as the SAT, JEE or CUET, where every applicant sits the same test. Under this motion, universities could not use any such test and would decide using other factors, such as school grades, interviews, essays and extracurriculars."],
+["Education","This House would make civic and ethics education compulsory at secondary level"],
+["Education","This House believes that private schools should be abolished"],
+["Education","This House would replace homework with in-school study time"],
+["Social Justice","This House supports affirmative action in university admissions","Affirmative action (called reservation in India) means giving advantages in admissions, such as reserved seats or lower cut-off scores, to groups that have faced historic or ongoing disadvantage, based on factors like race, caste or ethnicity."],
+["Social Justice","This House would introduce gender quotas on corporate boards"],
+["Social Justice","This House believes that reparations should be paid for historical injustices"],
+["Social Justice","This House would legalise the sale of human organs","In almost every country, it is legal to donate an organ, such as a kidney, but illegal to be paid for it. Under this motion, living adults could sell a kidney or part of a liver in a regulated market, with medical screening and a licensed system, instead of the current donation-only model."],
+["Social Justice","This House would legalise sex work"],
+["Environment","This House would impose a global carbon tax","A carbon tax puts a price on each tonne of carbon dioxide released, making polluting fuels more expensive. Assume all countries agree to a single minimum price, collected by each government, and that wealthier countries share some revenue to help poorer ones adapt."],
+["Environment","This House believes that developed countries should pay climate reparations to the Global South","Climate reparations are payments for the damage caused by climate change, paid by countries that have historically emitted the most (the US, EU, UK, Japan) to countries that emitted little but face heavy impacts like floods, droughts and sea-level rise. This is separate from normal foreign aid and is framed as compensation, not charity."],
+["Environment","This House would ban private cars from city centres"],
+["Environment","This House supports nuclear power as the primary energy source for decarbonisation","Decarbonisation means cutting the carbon emissions from electricity, transport and industry. Nuclear power produces electricity with very low emissions, and the motion supports building it as the main source (for example, over wind and solar), by governments with the funds and technical ability to do so."],
+["Int. Relations","This House believes that economic sanctions are an ineffective tool of foreign policy"],
+["Int. Relations","This House would abolish the UN Security Council veto","The UN Security Council has five permanent members (US, UK, France, Russia, China). Any one of them can block (veto) a resolution, even if all other members support it. Without the veto, resolutions would pass by a majority of the 15 members."],
+["Int. Relations","This House believes that humanitarian intervention is justified without UN authorisation","Humanitarian intervention means using military force in another country to stop mass atrocities, such as genocide or ethnic cleansing. Normally, force needs approval from the UN Security Council, where a veto by one permanent member can block it. The motion asks whether states may act without that approval."],
+["Int. Relations","This House would allow states to restrict immigration to protect national culture"],
+["Ethics","This House believes that it is morally permissible to have children given the state of the climate"],
+["Ethics","This House would allow euthanasia for terminally ill adults","Euthanasia means a doctor ending a patient’s life, at the patient’s request, to relieve suffering. Assume it is limited to mentally competent adults with an incurable illness and a medical prognosis of limited time left, with doctors’ approval and safeguards in place."],
+["Ethics","This House believes that zoos are unethical"],
+["Ethics","This House would ban the death penalty worldwide"],
+["Media & Culture","This House believes that celebrities have a duty to be political role models"],
+["Media & Culture","This House would ban advertising aimed at children"],
+["Media & Culture","This House regrets cancel culture"],
+["Media & Culture","This House would remove statues of historical figures linked to colonialism"],
+["Health","This House would make vaccination compulsory for school entry"],
+["Health","This House would tax sugary foods and drinks heavily"],
+["Health","This House believes that mental health should be prioritised over physical health in public spending"]
+];
+var PREP=30*60, SPEECH=7*60+20, KEY="debatePracticeV1";
+var $=function(i){return document.getElementById(i)};
+var state={theme:"All",cur:null,tick:null,prepLeft:PREP,prepRun:false,spStart:0,spRun:false,rec:null,mic:null};
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));if(window.debateCloud)window.debateCloud.save()}catch(e){}}
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function show(id){["stDraw","stMotion","stPrep","stSpeech","stResult"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)})}
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML}
+
+var CKEY="debateBankV1";
+function loadCustom(){try{return JSON.parse(localStorage.getItem(CKEY)||"[]")}catch(e){return []}}
+function saveCustom(a){try{localStorage.setItem(CKEY,JSON.stringify(a));if(window.debateCloud)window.debateCloud.save()}catch(e){}}
+function allMotions(){return MOTIONS.concat(loadCustom().map(function(c){return [c.theme||"My motions",c.motion,c.info||"",c.id]}))}
+function getThemes(){return ["All"].concat(Array.from(new Set(allMotions().map(function(m){return m[0]}))))}
+function renderThemes(){var b=$("themeBar");b.innerHTML="";getThemes().forEach(function(t){var x=document.createElement("button");x.textContent=t;if(t===state.theme)x.className="on";x.onclick=function(){state.theme=t;renderThemes()};b.appendChild(x)})}
+renderThemes();
+
+function setMotion(theme,text,info){
+  var side=Math.random()<.5?"Government":"Opposition";
+  state.cur={theme:theme,motion:text,side:side,info:info||"",notes:""};
+  ["sideBadge","sideBadge2"].forEach(function(id){var e=$(id);e.textContent=side;e.className="badge "+(side==="Government"?"gov":"opp")});
+  $("themeLbl").textContent=theme;$("motionTxt").textContent=text;$("motionTxt2").textContent=text;
+  ["info1","info2","info3"].forEach(function(id){var e=$(id);if(info){e.innerHTML="<b>Info slide</b>";var p=document.createElement("span");p.textContent=info;e.appendChild(p);e.classList.remove("hidden")}else{e.classList.add("hidden")}});
+  show("stMotion");
+}
+function draw(){
+  var pool=allMotions().filter(function(m){return state.theme==="All"||m[0]===state.theme});
+  var hist=load().map(function(h){return h.motion});
+  var fresh=pool.filter(function(m){return hist.indexOf(m[1])<0});
+  if(fresh.length)pool=fresh;
+  var m=pool[Math.floor(Math.random()*pool.length)];
+  setMotion(m[0],m[1],m[2]);
+}
+$("btnDraw").onclick=draw;$("btnRedraw").onclick=draw;
+$("btnCustom").onclick=function(){var v=$("custom").value.trim();if(v){setMotion("Custom",v,$("customInfo").value.trim());$("custom").value="";$("customInfo").value=""}};
+
+function stopTick(){if(state.tick){clearInterval(state.tick);state.tick=null}}
+var prepEnd=0;
+function startPrep(){
+  show("stPrep");state.prepRun=true;prepEnd=Date.now()+state.prepLeft*1000;stopTick();
+  $("btnPausePrep").textContent="Pause";
+  state.tick=setInterval(function(){
+    state.prepLeft=Math.max(0,(prepEnd-Date.now())/1000);
+    $("prepClock").textContent=fmt(Math.ceil(state.prepLeft));
+    if(state.prepLeft<=0){stopTick();$("prepClock").classList.add("over");$("btnToSpeech").classList.add("pri")}
+  },250);
+}
+$("btnPrep").onclick=function(){state.prepLeft=PREP;$("notes").value="";$("prepClock").classList.remove("over");startPrep()};
+$("btnPausePrep").onclick=function(){
+  if(state.prepRun){state.prepRun=false;stopTick();$("btnPausePrep").textContent="Resume"}
+  else{state.prepRun=true;prepEnd=Date.now()+state.prepLeft*1000;state.tick=setInterval(function(){state.prepLeft=Math.max(0,(prepEnd-Date.now())/1000);$("prepClock").textContent=fmt(Math.ceil(state.prepLeft));if(state.prepLeft<=0){stopTick()}},250);$("btnPausePrep").textContent="Pause"}
+};
+function toSpeech(){
+  stopTick();state.cur.notes=$("notes").value;state.cur.prepUsed=Math.round(PREP-state.prepLeft);
+  $("spClock").textContent="0:00";$("spClock").classList.remove("over");$("transcript").value="";$("judgeErr").textContent="";
+  $("btnSpStart").disabled=false;$("btnSpStart").textContent="Start speaking";state.spRun=false;state.spElapsed=0;
+  show("stSpeech");
+}
+$("btnToSpeech").onclick=toSpeech;
+$("btnSkipPrep").onclick=function(){state.prepLeft=PREP;$("notes").value="";toSpeech()};
+
+$("btnSpStart").onclick=function(){
+  if(!state.spRun){
+    state.spRun=true;state.spStart=Date.now();$("btnSpStart").textContent="Stop speech timer";stopTick();
+    state.tick=setInterval(function(){
+      var s=(Date.now()-state.spStart)/1000;state.spElapsed=s;
+      var c=$("spClock");c.textContent=fmt(s);
+      c.classList.toggle("over",s>=SPEECH);
+      $("spHint").textContent=s>=SPEECH?"Time. Wrap up your sentence.":s>=SPEECH-20?"Final 20 seconds":"Target 7:20";
+    },250);
+  }else{state.spRun=false;stopTick();$("btnSpStart").textContent="Timer stopped";$("btnSpStart").disabled=true;stopMic()}
+};
+
+/* Speech transcription: native browser SpeechRecognition fallback for normal web hosting. */
+(function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return;
+  var recognition=new SR();recognition.continuous=true;recognition.interimResults=false;recognition.lang='en-IN';
+  recognition.onresult=function(event){var out='';for(var i=event.resultIndex;i<event.results.length;i++){if(event.results[i].isFinal)out+=event.results[i][0].transcript+' ';}if(out){var t=$("transcript");t.value=(t.value+' '+out).trim()}};
+  recognition.onerror=function(){ $("btnMic").textContent='Mic: off'; };
+  recognition.onend=function(){if(state.micListening){try{recognition.start()}catch(e){}}else{$("btnMic").textContent='Mic: off'}};
+  state.mic={start:function(){try{state.micListening=true;recognition.start();return Promise.resolve()}catch(e){state.micListening=false;return Promise.reject(e)}},stop:function(){try{state.micListening=false;recognition.stop();return Promise.resolve()}catch(e){return Promise.reject(e)}}};
+  $("btnMic").classList.remove('hidden');
+  $("btnMic").onclick=function(){if(state.micListening){state.mic.stop()}else{state.mic.start().catch(function(){$("btnMic").textContent='Mic: unavailable'})}};
+})();
+function stopMic(){if(state.mic){try{state.mic.stop().catch(function(){})}catch(e){}}}
+
+$("btnJudge").onclick=async function(){
+  var text=$("transcript").value.trim();var err=$("judgeErr");err.textContent="";
+  if(text.split(/\s+/).length<40){err.textContent="Add more of your speech first (at least a few sentences).";return}
+  if(state.spRun){state.spRun=false;stopTick()}stopMic();
+  var secs=Math.round(state.spElapsed||0);var words=text.split(/\s+/).length;
+  var wpm=secs>30?Math.round(words/(secs/60)):null;
+  $("btnJudge").disabled=true;$("btnJudge").textContent="Judging…";
+  var prompt="You are an experienced, strict but fair debate adjudicator (British Parliamentary / WSDC style). Judge ONE individual practice speech.\n\nMOTION: "+state.cur.motion+"\nINFO SLIDE (given to all debaters, treat as agreed fact): "+(state.cur.info||"none")+"\nSIDE: "+state.cur.side+"\nSPEECH LENGTH TARGET: 7 min 20 s. Actual timed length: "+(secs?fmt(secs):"not recorded")+(wpm?" ; approx pace "+wpm+" words/min":"")+"\nPREP NOTES: "+(state.cur.notes||"(none)")+"\n\nSPEECH TRANSCRIPT (may be speech-to-text, so ignore minor transcription errors; judge manner only from what the text reveals about structure, signposting, clarity, rhetoric and pace, and say plainly that you cannot hear tone or body language):\n"+text+"\n\nScore each from 1 to 10 (5 = average competent speaker, 7 = strong, 9 = tournament-breaking excellence; be calibrated, not generous): matter (argument quality, logic, mechanisms, impacts, weighing), manner (clarity, persuasion, language, pacing), method (structure, signposting, time allocation, framing and burden), role (did they fulfil the "+state.cur.side+" role: stance, burden, clash with the other side). Cover: whether the case defends the motion on the correct side, unsupported assertions, missing mechanisms or impacts, rebuttal against likely opposing arguments, and weighing.\n\nReturn ONLY JSON: {\"matter\":n,\"manner\":n,\"method\":n,\"role\":n,\"summary\":\"2-3 sentences\",\"strengths\":[\"..\",\"..\"],\"improvements\":[\"specific, actionable\",\"..\",\"..\"],\"missed_arguments\":[\"strong arguments or rebuttals they should have run\"],\"drill\":\"one specific exercise for next session\"}";
+  try{
+    var session=window.debateCloud&&window.debateCloud.client?(await window.debateCloud.client.auth.getSession()).data.session:null;
+    if(!session){throw new Error('Sign in to use the AI adjudicator. Configure Supabase and sign in first.')}
+    var response=await fetch('/.netlify/functions/judge',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({prompt:prompt})});
+    var body=await response.json();if(!response.ok)throw new Error(body.error||'AI judging request failed');var r=body.result;
+    var s={matter:+r.matter||0,manner:+r.manner||0,method:+r.method||0,role:+r.role||0};
+    s.overall=Math.round((s.matter+s.manner+s.method+s.role)/4*10)/10;
+    var rec={ts:Date.now(),motion:state.cur.motion,theme:state.cur.theme,side:state.cur.side,secs:secs,words:words,wpm:wpm,scores:s,summary:r.summary,strengths:r.strengths||[],improvements:r.improvements||[],missed:r.missed_arguments||[],drill:r.drill};
+    var h=load();h.push(rec);save(h);
+    showResult(rec);
+  }catch(e){err.textContent="Judging failed ("+(e&&e.message?e.message:(e&&e.code?e.code:"error"))+"). Your transcript is still here, try again.";}
+  $("btnJudge").disabled=false;$("btnJudge").textContent="Finish and judge me";
+};
+
+function list(a){return "<ul>"+(a||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
+function resultHTML(r){
+  var s=r.scores;
+  return '<span class="badge '+(r.side==="Government"?"gov":"opp")+'">'+esc(r.side)+'</span><div class="motion" style="font-size:1.05rem">'+esc(r.motion)+'</div>'
+  +'<div class="hint">Time '+(r.secs?fmt(r.secs):"n/a")+' · '+r.words+' words'+(r.wpm?' · ~'+r.wpm+' wpm':'')+'</div>'
+  +'<div class="scores"><div class="sc"><b>'+s.overall+'</b><span>Overall</span></div><div class="sc"><b>'+s.matter+'</b><span>Matter</span></div><div class="sc"><b>'+s.manner+'</b><span>Manner</span></div><div class="sc"><b>'+s.method+'</b><span>Method</span></div><div class="sc"><b>'+s.role+'</b><span>Role</span></div></div>'
+  +'<p>'+esc(r.summary)+'</p><h3>Strengths</h3>'+list(r.strengths)+'<h3>Improve</h3>'+list(r.improvements)+'<h3>Arguments or rebuttals you missed</h3>'+list(r.missed)+'<h3>Next drill</h3><p>'+esc(r.drill)+'</p>';
+}
+function showResult(r){
+  $("stResult").innerHTML=resultHTML(r)+'<div class="hint">Manner is judged from the text, so tone and delivery are not heard.</div><div class="row" style="margin-top:10px"><button class="pri" id="btnAgain">Draw another motion</button><button id="btnToProg">See progress</button></div>';
+  show("stResult");
+  $("btnAgain").onclick=function(){show("stDraw")};
+  $("btnToProg").onclick=function(){tab("G")};
+}
+
+function fillSel(s){var cur=s.value;s.innerHTML="";getThemes().forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t=="All"?"All themes":t;s.appendChild(o)});if(cur)s.value=cur}
+function tab(w){
+  ["P","M","G","B"].forEach(function(k){$("view"+k).classList.toggle("hidden",k!==w)});
+  document.querySelectorAll(".navb").forEach(function(b){b.classList.toggle("on",b.dataset.t===w)});
+  if(w==="P")renderThemes();
+  if(w==="G")renderProgress();
+  if(w==="M")fillSel($("mockSel"));
+  if(w==="B"){fillSel($("bankSel"));renderBank()}
+}
+document.querySelectorAll(".navb").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+
+function avg(a){return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length*10)/10:0}
+function chart(h){
+  var W=680,H=180,p=28,n=h.length;if(n<2)return '<p class="hint">Complete two or more speeches to see your trend.</p>';
+  var pts=h.map(function(r,i){return [p+i*(W-2*p)/(n-1),H-p-(r.scores.overall/10)*(H-2*p)]});
+  var d=pts.map(function(q,i){return (i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}).join(" ");
+  var g="";for(var k=0;k<=10;k+=5){var y=H-p-(k/10)*(H-2*p);g+='<line x1="'+p+'" x2="'+(W-p)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="4" y="'+(y+4)+'" font-size="11" fill="var(--mute)">'+k+'</text>'}
+  return '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'" style="min-width:420px;width:100%">'+g+'<path d="'+d+'" fill="none" stroke="var(--acc)" stroke-width="2.5"/>'+pts.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="var(--acc)"/>'}).join("")+'</svg></div>';
+}
+function renderProgress(){
+  window.renderProgress=renderProgress;
+  var h=load(),el=$("progress");
+  if(!h.length){el.innerHTML='<div class="card"><p>No speeches yet. Your first judged speech will show up here.</p></div>';return}
+  var last5=h.slice(-5),prev5=h.slice(-10,-5);
+  var dim=function(k){return avg(h.map(function(r){return r.scores[k]}))};
+  var days={};h.forEach(function(r){days[new Date(r.ts).toDateString()]=1});
+  var streak=0,dt=new Date();if(!days[dt.toDateString()])dt.setDate(dt.getDate()-1);
+  while(days[dt.toDateString()]){streak++;dt.setDate(dt.getDate()-1)}
+  var gv=h.filter(function(r){return r.side==="Government"}),op=h.filter(function(r){return r.side==="Opposition"});
+  var delta=prev5.length?Math.round((avg(last5.map(function(r){return r.scores.overall}))-avg(prev5.map(function(r){return r.scores.overall})))*10)/10:null;
+  var weakest=["matter","manner","method","role"].sort(function(a,b){return dim(a)-dim(b)})[0];
+  var html='<div class="card"><div class="scores"><div class="sc"><b>'+h.length+'</b><span>Speeches</span></div><div class="sc"><b>'+streak+'</b><span>Day streak</span></div><div class="sc"><b>'+avg(h.map(function(r){return r.scores.overall}))+'</b><span>Avg overall</span></div><div class="sc"><b>'+(delta===null?"–":(delta>0?"+":"")+delta)+'</b><span>Last 5 vs prior 5</span></div></div>'
+  +'<h3>Overall score over time</h3>'+chart(h)
+  +'<h3>Averages</h3><div class="scores"><div class="sc"><b>'+dim("matter")+'</b><span>Matter</span></div><div class="sc"><b>'+dim("manner")+'</b><span>Manner</span></div><div class="sc"><b>'+dim("method")+'</b><span>Method</span></div><div class="sc"><b>'+dim("role")+'</b><span>Role</span></div></div>'
+  +'<p class="hint">Weakest area so far: <b>'+weakest+'</b>. Gov avg '+(gv.length?avg(gv.map(function(r){return r.scores.overall})):"–")+' ('+gv.length+') · Opp avg '+(op.length?avg(op.map(function(r){return r.scores.overall})):"–")+' ('+op.length+')</p></div>';
+  html+='<div class="card"><h3 style="margin-top:0">History</h3>';
+  h.slice().reverse().forEach(function(r,i){
+    html+='<details class="hist"><summary><span>'+esc(new Date(r.ts).toLocaleDateString())+' · <span class="'+(r.side==="Government"?"gov":"opp")+'">'+esc(r.side.slice(0,3))+'</span> · '+esc(r.motion)+'</span><b>'+r.scores.overall+'</b></summary>'+resultHTML(r)+'</details>';
+  });
+  html+='<div class="row" style="margin-top:12px"><button id="btnClear">Clear all history</button></div></div>';
+  el.innerHTML=html;
+  $("btnClear").onclick=function(){if($("btnClear").dataset.sure){save([]);renderProgress()}else{$("btnClear").dataset.sure=1;$("btnClear").textContent="Tap again to confirm"}};
+}
+/* ---- mock debate ---- */
+var mockCur=null;
+function drawMock(){
+  var t=$("mockSel").value||"All";
+  var pool=allMotions().filter(function(m){return t==="All"||m[0]===t});
+  if(!pool.length)return;
+  var m=pool[Math.floor(Math.random()*pool.length)];
+  if(pool.length>1&&mockCur&&m[1]===mockCur[1])return drawMock();
+  mockCur=m;showMockInfo(m);
+}
+function showMockInfo(m){
+  $("mockThemeLbl").textContent=m[0];$("mockMotion").textContent=m[1];
+  var i=$("mockInfo");
+  if(m[2]){i.innerHTML="<b>Info slide</b>";var s=document.createElement("span");s.textContent=m[2];i.appendChild(s);i.classList.remove("hidden")}else{i.classList.add("hidden")}
+  $("btnMockCopy").textContent="Copy motion and info slide";
+  $("mockBox").classList.remove("hidden");
+}
+$("btnMock").onclick=drawMock;$("btnMockAgain").onclick=drawMock;
+$("btnMockCopy").onclick=function(){
+  if(!mockCur)return;
+  var t="Motion: "+mockCur[1]+(mockCur[2]?"\nInfo slide: "+mockCur[2]:"");
+  var b=$("btnMockCopy");
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied"},function(){b.textContent="Copy blocked, select the text manually"})}catch(e){b.textContent="Copy blocked, select the text manually"}
+};
+
+/* ---- motion bank ---- */
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function renderBank(){
+  window.renderBank=renderBank;
+  var q=$("bankSearch").value.trim().toLowerCase(),t=$("bankSel").value||"All";
+  var el=$("bankList");el.innerHTML="";
+  var list=allMotions().filter(function(m){return (t==="All"||m[0]===t)&&(!q||m[1].toLowerCase().indexOf(q)>=0)});
+  $("bankCount").textContent=list.length+" motion"+(list.length===1?"":"s");
+  list.forEach(function(m){
+    var row=h("div","bk");
+    var top=h("div","bkM",m[1]);top.appendChild(h("span","theme",m[0]));row.appendChild(top);
+    var info=null;
+    if(m[2]){info=h("div","info hidden");info.appendChild(h("b",null,"Info slide"));info.appendChild(h("span",null,m[2]));row.appendChild(info)}
+    var r=h("div","row");
+    var bp=h("button","pri","Practice this");bp.onclick=function(){stopTick();setMotion(m[0],m[1],m[2]);tab("P")};r.appendChild(bp);
+    var bm=h("button",null,"Use for mock");bm.onclick=function(){mockCur=m;showMockInfo(m);tab("M")};r.appendChild(bm);
+    if(info){var bi=h("button",null,"Info slide");bi.onclick=function(){info.classList.toggle("hidden")};r.appendChild(bi)}
+    if(m[3]){var bd=h("button",null,"Delete");bd.onclick=function(){saveCustom(loadCustom().filter(function(c){return c.id!==m[3]}));fillSel($("bankSel"));renderBank()};r.appendChild(bd)}
+    row.appendChild(r);el.appendChild(row);
+  });
+}
+$("bankSearch").oninput=renderBank;$("bankSel").onchange=renderBank;
+function addCustom(motion,info,theme){
+  var a=loadCustom();
+  a.push({id:"c"+Date.now()+Math.floor(Math.random()*1e4),motion:motion,info:info||"",theme:theme||"My motions"});
+  saveCustom(a);
+}
+$("btnAdd").onclick=function(){
+  var m=$("addM").value.trim();if(!m)return;
+  addCustom(m,$("addI").value.trim(),$("addT").value.trim());
+  $("addM").value="";$("addI").value="";$("addMsg").textContent="Added.";
+  fillSel($("bankSel"));renderBank();
+};
+$("btnBulk").onclick=function(){
+  var lines=$("bulk").value.split("\n"),n=0,th=$("addT").value.trim();
+  lines.forEach(function(l){
+    var p=l.split("|"),m=(p[0]||"").trim();
+    if(m){addCustom(m,(p[1]||"").trim(),th);n++}
+  });
+  $("bulk").value="";$("addMsg").textContent=n+" added.";
+  fillSel($("bankSel"));renderBank();
+};
+</script>
+</body>
+</html>
