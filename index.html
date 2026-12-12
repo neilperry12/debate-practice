@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Debate Practice Room</title>
-<meta name="description" content="Practice competitive debating with motion draws, prep and speech timers, AI adjudication, and progress tracking.">
-<meta name="theme-color" content="#1f4e79">
+<title>Have a Break — Debate Studio</title>
+<meta name="description" content="Have a Break — your space to practise debating, sharpen arguments, get AI feedback and track your progress.">
+<meta name="theme-color" content="#080b14">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mute:#6b665d;--line:#e2ddd3;--acc:#1f4e79;--accInk:#fff;--gov:#1f6b4a;--opp:#9a3b2a;--warn:#b4531a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -65,7 +65,7 @@ a{color:var(--acc)}
 .authstatus{color:var(--mute);font-size:.82rem}
 @media(max-width:520px){.authbar input{min-width:100%}}
 
-/* HaveABreakk motion layer — visual-only; app logic is unchanged. */
+/* Have a Break motion layer — visual-only; app logic is unchanged. */
 :root { scroll-behavior:smooth; }
 body { background-image:radial-gradient(ellipse at 12% 5%, color-mix(in srgb,var(--acc) 9%,transparent),transparent 34%),radial-gradient(ellipse at 90% 28%, color-mix(in srgb,var(--acc) 6%,transparent),transparent 30%); }
 .shell { animation: page-in .7s cubic-bezier(.2,.7,.2,1) both; }
@@ -94,12 +94,148 @@ textarea:focus,input:focus,select:focus { outline:none;border-color:var(--acc);b
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
 }
+
+/* HAVE A BREAK / NEON DEBATE STUDIO — visual redesign only */
+:root{
+ --bg:#05070b;--card:rgba(10,14,21,.92);--ink:#edf3ff;--mute:#91a0bb;
+ --line:rgba(126,153,205,.19);--acc:#3185d8;--accInk:#fff;
+ --gov:#65aee8;--opp:#fb7185;--warn:#fbbf24;
+ color-scheme:dark;
+}
+html{background:#05070b}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(25,75,130,.13),transparent 38%),
+  radial-gradient(ellipse at 88% 14%,rgba(35,105,175,.10),transparent 34%),
+  linear-gradient(145deg,#05070b 0%,#080d15 48%,#080b15 100%);
+ color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ min-height:100vh;position:relative;isolation:isolate;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;
+ background-image:linear-gradient(rgba(137,160,205,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(137,160,205,.12) 1px,transparent 1px);
+ background-size:54px 54px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+body:after{
+ content:"";position:fixed;width:460px;height:460px;right:-180px;top:28%;z-index:-1;pointer-events:none;
+ border-radius:50%;background:rgba(35,105,175,.10);filter:blur(100px);
+ animation:ambient-drift 13s ease-in-out infinite alternate;
+}
+.shell{max-width:1380px;min-height:100vh;grid-template-columns:248px minmax(0,1fr);animation:page-in .8s ease both}
+.side{padding:28px 17px;border-right:1px solid var(--line);background:rgba(7,11,21,.72);backdrop-filter:blur(22px)}
+.sidein{top:24px;gap:9px}
+.brand{display:flex;align-items:center;gap:10px;margin:0 5px 28px;font-size:1rem;letter-spacing:-.03em;color:#f5f7ff}
+.brand small{font-size:.55rem;letter-spacing:.18em;color:#7f8eac;margin-left:auto}
+.brandmark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#3185d8,#06b6d4);font-size:.75rem;font-weight:900;color:white;box-shadow:0 0 25px rgba(45,125,205,.24)}
+.navb{border:1px solid transparent;background:transparent;color:#9aa9c4;border-radius:12px;padding:12px 14px;font-size:.88rem;font-weight:600}
+.navb:hover{background:rgba(40,105,165,.10);color:white;border-color:rgba(55,130,200,.20)}
+.navb.on{background:linear-gradient(100deg,rgba(35,105,175,.16),rgba(35,105,175,.06));color:#fff;border-color:rgba(55,130,200,.25);box-shadow:inset 3px 0 #72baff,0 8px 24px rgba(0,0,0,.16)}
+.navb::after{display:none}
+.sidenote{color:#71809c;font-size:.72rem;line-height:1.7;margin:22px 8px}
+main{padding:54px clamp(20px,5vw,76px) 90px;max-width:1180px;width:100%}
+.eyebrow{display:flex;align-items:center;gap:9px;font:700 .68rem/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.19em;color:#9caed0;margin:0 0 13px;animation:rise-in .7s .05s both}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#65aee8;box-shadow:0 0 12px #65aee8;animation:pulse-dot 1.8s infinite}
+h1{font-size:clamp(2.3rem,5vw,4.35rem);line-height:1.02;letter-spacing:-.065em;font-weight:800;margin:0 0 14px;color:#f7f8ff;animation:rise-in .7s .1s both}
+.gradient-text{background:linear-gradient(100deg,#72baff 5%,#8fc9ff 55%,#d4eaff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+.sub{font-size:1rem;color:#9aa9c4;margin:0 0 30px;animation:rise-in .7s .18s both}
+.authbar{background:rgba(15,22,39,.76);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 24px;backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.authstatus{color:#8493ae}
+.card{background:linear-gradient(145deg,rgba(18,27,47,.88),rgba(12,18,32,.88));border:1px solid rgba(133,158,209,.2);border-radius:20px;padding:clamp(17px,2.3vw,26px);margin-bottom:18px;box-shadow:0 16px 45px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(90,160,225,.42),rgba(100,165,220,.20),transparent);opacity:.65;pointer-events:none}
+.card:not(.hidden):hover{transform:translateY(-3px);border-color:rgba(80,145,205,.38);box-shadow:0 22px 55px rgba(0,0,0,.3),0 0 28px rgba(30,95,155,.08)}
+button{background:rgba(24,34,56,.88);border:1px solid rgba(137,160,205,.24);color:#dce7ff;border-radius:12px;padding:11px 16px;font-size:.87rem;font-weight:600}
+button:not(:disabled):hover{border-color:rgba(105,175,235,.55);box-shadow:0 0 0 3px rgba(45,125,205,.10),0 8px 22px rgba(0,0,0,.24);color:#fff}
+button.pri{background:linear-gradient(105deg,#17436b,#246da8 58%,#3c91c9);border:1px solid rgba(120,185,235,.30);color:white;box-shadow:0 7px 22px rgba(30,100,165,.20)}
+button.pri:hover{box-shadow:0 0 24px rgba(45,130,205,.32),0 9px 25px rgba(0,0,0,.25)}
+button.on{border-color:#72baff;box-shadow:inset 0 0 0 1px #72baff,0 0 18px rgba(45,125,205,.12)}
+input[type=text],input[type=email],input[type=password],textarea,select{background:rgba(5,10,20,.72);border:1px solid rgba(137,160,205,.24);border-radius:12px;color:#edf3ff;padding:12px 14px}
+input::placeholder,textarea::placeholder{color:#667692}
+textarea:focus,input:focus,select:focus{border-color:#72baff;box-shadow:0 0 0 3px rgba(45,125,205,.14),0 0 22px rgba(45,125,205,.07)}
+.hint{color:#91a0bb}
+.motion{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:650;letter-spacing:-.025em;line-height:1.35;color:#f0f4ff}
+.badge{border-radius:8px;font-size:.7rem;letter-spacing:.13em;padding:6px 10px;background:rgba(139,92,246,.12);border-color:rgba(167,139,250,.35)}
+.gov{color:#5eeac0}.opp{color:#fb8da0}
+.info{background:rgba(35,105,175,.10);border-left-color:#65b8f5;color:#c9e9f3}
+.info b{color:#8fc9ff}
+.timer{font-size:clamp(3.5rem,8vw,5.4rem);font-weight:750;letter-spacing:-.06em;color:#e5eaff;text-shadow:0 0 30px rgba(95,165,225,.14)}
+.sc{background:rgba(5,10,20,.45);border:1px solid rgba(137,160,205,.18);border-radius:15px;padding:16px}
+.sc b{font-size:1.8rem;color:#b9dcff}
+.sc span{color:#8e9db8}
+.bk{border-color:rgba(137,160,205,.16)}
+.hist{border-color:rgba(137,160,205,.16)}
+a{color:#8fc9ff}
+.hidden{display:none!important}
+@keyframes ambient-drift{from{transform:translate3d(0,-20px,0) scale(.9)}to{transform:translate3d(-90px,55px,0) scale(1.18)}}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 12px #65aee8}50%{opacity:.55;box-shadow:0 0 4px #65aee8}}
+@media(max-width:720px){
+ .shell{display:block}.side{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .sidein{gap:6px}.brand{display:flex;margin:0 10px 0 0;white-space:nowrap}.brand small{display:none}
+ .navb{padding:10px 12px}.sidenote{display:none}
+ main{padding:34px 16px 60px}
+}
+@media(max-width:520px){.authbar{padding:12px}.authbar input{min-width:100%}.card{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){body:after,.live-dot{animation:none!important}}
+
+
+/* Have a Break account panel — visual-only; keeps existing Supabase IDs and handlers. */
+.authbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.92fr);gap:clamp(22px,4vw,52px);align-items:center;position:relative;overflow:hidden;margin:0 0 30px;padding:clamp(22px,3.5vw,38px);border:1px solid rgba(75,145,210,.28);border-radius:24px;background:linear-gradient(115deg,rgba(10,18,30,.97),rgba(8,13,22,.96));box-shadow:0 22px 65px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(22px)}
+.authbar:before{content:"";position:absolute;left:-90px;top:-150px;width:330px;height:330px;border-radius:50%;background:rgba(36,115,190,.13);filter:blur(65px);pointer-events:none}
+.auth-copy,.auth-form{position:relative;z-index:1;min-width:0}.auth-mark{display:grid;place-items:center;position:relative;width:48px;height:48px;margin-bottom:24px;border:1px solid rgba(105,180,240,.38);border-radius:15px;background:linear-gradient(145deg,#102b45,#091321);color:#e8f5ff;font:900 13px system-ui;box-shadow:0 0 28px rgba(49,133,216,.18)}
+.auth-mark span{position:absolute;right:-7px;top:-8px;color:#8fc9ff;font-size:15px;text-shadow:0 0 12px #3185d8}
+.auth-kicker{font:750 .65rem system-ui;letter-spacing:.2em;color:#77b9ef;margin-bottom:9px}.auth-copy h2{margin:0 0 10px;color:#f2f7ff;font:800 clamp(1.55rem,3vw,2.25rem)/1.12 system-ui;letter-spacing:-.055em}.auth-copy h2 span{color:#8fc9ff}.auth-copy p{max-width:390px;margin:0;color:#9baec8;font: .94rem/1.65 system-ui}.auth-perks{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:23px;color:#b4c4d9;font:600 .75rem system-ui}.auth-perks span{display:flex;align-items:center;gap:7px}.auth-perks i{width:6px;height:6px;border-radius:50%;background:#68b7f2;box-shadow:0 0 10px #3185d8}
+.auth-form{display:grid;gap:9px;padding:clamp(16px,2.4vw,25px);border:1px solid rgba(128,159,198,.16);border-radius:18px;background:rgba(4,9,16,.52)}.auth-form label{margin-top:3px;color:#aabbd2;font:650 .75rem system-ui;letter-spacing:.025em}.auth-form input{width:100%;min-width:0;height:46px;margin:0;padding:0 14px;border-radius:11px;background:rgba(3,8,15,.82);border:1px solid rgba(133,164,204,.22);font: .9rem system-ui}.auth-form input:focus{border-color:#62aeea;box-shadow:0 0 0 3px rgba(49,133,216,.15),0 0 20px rgba(49,133,216,.08)}.auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.auth-actions button{flex:1;min-width:115px;min-height:43px}.auth-actions .pri{display:flex;align-items:center;justify-content:center;gap:12px}.auth-actions .pri span{font-size:1.1rem}.authstatus{display:block;min-height:20px;margin-top:3px;color:#8194b0;font: .76rem/1.5 system-ui}.authstatus:not(:empty){overflow-wrap:anywhere}
+@media(max-width:760px){.authbar{grid-template-columns:1fr;gap:20px}.auth-mark{margin-bottom:15px}.auth-perks{margin-top:15px}}
+@media(max-width:420px){.authbar{padding:18px;border-radius:18px}.auth-actions{flex-direction:column}.auth-actions button{width:100%}}
+
+
+
+/* Modern motion system: subtle, responsive, and accessibility-aware. */
+:root { --motion-ease:cubic-bezier(.2,.75,.25,1); }
+body:before { animation:grid-drift 28s linear infinite; }
+body:after { will-change:transform; }
+.brandmark,.auth-mark { isolation:isolate; overflow:hidden; }
+.brandmark:after,.auth-mark:after {
+  content:"";position:absolute;inset:-80% -35%;pointer-events:none;
+  background:linear-gradient(110deg,transparent 42%,rgba(220,242,255,.28) 50%,transparent 58%);
+  transform:translateX(-65%) rotate(12deg);animation:brand-sheen 6s ease-in-out infinite;
+}
+.brandmark { position:relative; }
+.auth-mark { animation:mark-float 5s ease-in-out infinite; }
+.authbar { transition:transform .35s var(--motion-ease),border-color .35s,box-shadow .35s; }
+.authbar:hover { border-color:rgba(95,170,230,.42);box-shadow:0 26px 75px rgba(0,0,0,.4),0 0 34px rgba(35,105,175,.08); }
+.auth-form { transition:transform .35s var(--motion-ease),border-color .35s,background .35s; }
+.auth-form:focus-within { border-color:rgba(95,170,230,.36);background:rgba(5,12,22,.72); }
+.auth-actions .pri { position:relative;overflow:hidden; }
+.auth-actions .pri:after {
+  content:"";position:absolute;inset:0;transform:translateX(-120%);
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.2),transparent);
+  transition:transform .65s var(--motion-ease);
+}
+.auth-actions .pri:hover:after { transform:translateX(120%); }
+.card { transform:translateZ(0); }
+.card:after {
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(70,155,225,.09),transparent 45%);
+  transition:opacity .3s;
+}
+.card:hover:after { opacity:1; }
+.hb-reveal { opacity:0;transform:translateY(18px) scale(.99);transition:opacity .7s var(--motion-ease),transform .7s var(--motion-ease); }
+.hb-reveal.hb-visible { opacity:1;transform:translateY(0) scale(1); }
+@keyframes grid-drift { from{background-position:0 0,0 0} to{background-position:54px 54px,54px 54px} }
+@keyframes brand-sheen { 0%,65%{transform:translateX(-75%) rotate(12deg)} 100%{transform:translateX(75%) rotate(12deg)} }
+@keyframes mark-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@media(prefers-reduced-motion:reduce) {
+  body:before,.auth-mark,.brandmark:after,.auth-mark:after { animation:none!important; }
+  .hb-reveal { opacity:1;transform:none;transition:none; }
+}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <aside class="side"><div class="sidein">
-<div class="brand">🎙️ Debate Room</div>
+<div class="brand"><span class="brandmark">HB</span><span>Have a Break</span><small>DEBATE STUDIO</small></div>
 <button class="navb on" data-t="P">Practice</button>
 <button class="navb" data-t="M">Mock debate</button>
 <button class="navb" data-t="G">Progress</button>
@@ -107,15 +243,29 @@ textarea:focus,input:focus,select:focus { outline:none;border-color:var(--acc);b
 <div class="sidenote">Practice: solo speech, judged.<br>Mock debate: random motion for your group.</div>
 </div></aside>
 <main>
-<h1>Debate Practice Room</h1>
-<p class="sub">Draw a motion, prep for 30 minutes, speak for 7:20, get judged.</p>
-<div class="authbar" id="authbar">
-  <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address">
-  <input id="authPassword" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password">
-  <button class="pri" id="btnSignIn">Sign in</button><button id="btnSignUp">Create account</button>
-  <button id="btnSignOut" class="hidden">Sign out</button>
-  <span class="authstatus" id="authStatus">Sign in to sync your practice history across devices. You can also practise without an account.</span>
-</div>
+<div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL DEBATE INTELLIGENCE</div><h1>Think sharper. <span class="gradient-text">Speak stronger.</span></h1>
+<p class="sub">A high-performance training ground for your next great argument.</p>
+<section class="authbar" id="authbar" aria-label="Have a Break account access">
+  <div class="auth-copy">
+    <div class="auth-mark" aria-hidden="true">HB<span>✦</span></div>
+    <div class="auth-kicker">YOUR DEBATE SPACE</div>
+    <h2>Welcome to <span>Have a Break.</span></h2>
+    <p>Sign in to keep your practice history, progress and debate sessions in sync.</p>
+    <div class="auth-perks"><span><i></i> Save your progress</span><span><i></i> Pick up anywhere</span></div>
+  </div>
+  <div class="auth-form">
+    <label for="authEmail">Email address</label>
+    <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address">
+    <label for="authPassword">Password</label>
+    <input id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password" aria-label="Password">
+    <div class="auth-actions">
+      <button class="pri" id="btnSignIn">Sign in <span aria-hidden="true">→</span></button>
+      <button id="btnSignUp">Create account</button>
+      <button id="btnSignOut" class="hidden">Sign out</button>
+    </div>
+    <span class="authstatus" id="authStatus" role="status" aria-live="polite">You can also practise without an account.</span>
+  </div>
+</section>
 
 <section id="viewP">
   <div id="stDraw" class="card">
@@ -528,6 +678,37 @@ $("btnBulk").onclick=function(){
       }
     });
     observer.observe(el, {attributes:true, attributeFilter:['class']});
+  });
+})();
+</script>
+
+
+<script>
+/* Progressive scroll reveals and pointer-aware card lighting; visual only. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var nodes = document.querySelectorAll('main > .card, main > .bk, main > .hist, main > .authbar');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('hb-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+    nodes.forEach(function (node, index) {
+      node.classList.add('hb-reveal');
+      node.style.transitionDelay = Math.min(index % 4, 3) * 65 + 'ms';
+      revealObserver.observe(node);
+    });
+  }
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (event) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--pointer-x', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--pointer-y', (event.clientY - rect.top) + 'px');
+    }, { passive:true });
   });
 })();
 </script>
