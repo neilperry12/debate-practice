@@ -1,0 +1,17 @@
+/worker.js
+/wrangler.toml
+/.assetsignore
+/.gitignore
+/.env
+/.env.*
+/.dev.vars
+/.dev.vars.*
+/README.md
+/package.json
+/netlify.toml
+/node_modules/
+/.wrangler/
+/.git/
+/netlify/
+/supabase/
+
