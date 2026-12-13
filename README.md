@@ -1,50 +1,70 @@
-# Debate Room
+# Have a Break
 
-A deployable version of the supplied Debate Practice Room HTML project. The original interface, motion bank, timers, transcript workflow, scorecards and progress tracker are retained.
+Have a Break is a focused debate practice workspace for solo speeches, group mock debates and motion research.
 
-## Stack
-- Static HTML/CSS/JavaScript frontend
-- Supabase Auth + Postgres JSONB row for per-user practice history and custom motions
-- Netlify Function as a private server-side proxy to Anthropic Messages API
+## Product
 
-## 1. Configure Supabase
-1. Create a Supabase project.
-2. Open **SQL Editor** and run `supabase/schema.sql`.
-3. In **Project Settings → API**, copy the Project URL and anon/public key.
-4. Put those values in `config.js` (`supabaseUrl` and `supabaseAnonKey`). The anon key is public by design; the SQL policies restrict access to each signed-in user's row.
-5. In **Authentication → URL Configuration**, add your local and production website URLs to the allowed redirect URLs.
+- Solo practice with a theme-filtered motion draw and optional custom motions.
+- 30-minute prep and 7-minute-20-second speech timers.
+- Optional browser speech transcription where supported.
+- Authenticated AI judging with structured feedback and scores for matter, manner, method and role.
+- Progress summaries, score trends and debate history.
+- Motion bank search, single and bulk custom motion entry.
 
-## 2. Configure the AI judge
-1. Create an Anthropic API key in your Anthropic Console and ensure billing/API access is enabled.
-2. In Netlify, open **Site configuration → Environment variables**.
-3. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` using the same values as `config.js`.
-4. Add `ANTHROPIC_API_KEY` with the secret key as its value. Never put this key in `config.js`, HTML, GitHub, or a browser.
-5. Optional: add `ANTHROPIC_MODEL` if you want to select another model available to your account. Default: `claude-sonnet-4-5-20250929`.
+Feature scope: the linked source includes a Mock debate motion picker, but no shared debate-room lifecycle, invitations or real-time room state. The existing Mock debate mode remains intact; adding shared rooms would require a new database and realtime workflow.
+- Local browser use without an account, with Supabase sign-in for cloud sync.
 
-## 3. Deploy
-1. Push this folder to a new GitHub repository.
-2. In Netlify, choose **Add new site → Import an existing project** and connect that repository.
-3. Build command: leave blank. Publish directory: `.`. The included `netlify.toml` configures the functions directory.
-4. Add the environment variable(s) above, deploy, then test account creation, sign-in, a speech judgement, and a second-device login.
+## Architecture
 
-## 4. Local development
-Requires Node.js 20+.
+- Static HTML, CSS and JavaScript frontend.
+- Supabase Auth and the existing Postgres JSONB row for per-user history and custom motions.
+- Cloudflare Worker route at /.netlify/functions/judge for authenticated Anthropic judging.
+- Netlify function retained for deployments that still use Netlify.
 
-```bash
-npm install
-npx netlify dev
-```
+The existing Supabase table and row security policies are unchanged. The browser continues to use debatePracticeV1 and debateBankV1 local-storage keys.
 
-Open the local URL printed by Netlify. Supabase configuration is still required for accounts/cloud sync; the AI key can be set in a local `.env` file (do not commit it):
+## Supabase setup
 
-```env
-ANTHROPIC_API_KEY=your_secret_key
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-supabase-anon-key
-```
+1. Keep the existing Supabase project and run supabase/schema.sql only if the debate_user_data table has not already been created.
+2. Confirm config.js contains the project URL and public anon key. The anon key is designed for browser use; the table's row-level security policies protect each user's data.
+3. In Supabase Authentication URL Configuration, allow the local development origin and the existing production origin for sign-in, verification and password recovery.
+4. Email verification follows the Supabase project settings.
 
-## Important notes
-- Without Supabase configured, the app still works in one browser using local storage.
-- Cloud sync stores a user's practice history and custom motions in one row. The app currently loads cloud data when the user signs in; it does not merge conflicting histories from multiple devices.
-- Speech transcription uses the browser's speech-recognition support where available. It may not be available in every browser.
-- Add rate limiting and abuse protection to the judging function before opening the app to a large public audience. For a public production launch, also add CAPTCHA/email verification and monitor API usage.
+No database migration is required.
+
+## Local development
+
+Install the project dependencies with npm install.
+
+For Cloudflare Workers development, copy .dev.vars.example to .dev.vars, fill in your own local values, then run npm run dev. The .dev.vars file is ignored by Git.
+
+For the legacy Netlify function, set the same server environment values in a local .env file and run npm run dev:netlify.
+
+Required Worker values:
+
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- ANTHROPIC_API_KEY
+
+ANTHROPIC_API_KEY must stay in the Worker secret store or a local ignored .dev.vars file. Do not put it in config.js or browser code. ANTHROPIC_MODEL is optional and defaults to claude-sonnet-4-5-20250929.
+
+## Cloudflare Workers deployment
+
+wrangler.toml configures the Worker named debate-practice, serves the static frontend from the project directory, and runs the Worker first for the existing /.netlify/functions/* path. worker.js handles the judging request and sends all other requests to the static asset binding. The asset ignore file keeps deployment configuration and server source out of public static assets.
+
+Before deployment, confirm that debate-practice is the intended existing Worker in the connected Cloudflare account. Set the required values in Workers & Pages > debate-practice > Settings > Variables and Secrets. Keep ANTHROPIC_API_KEY as an encrypted secret. Set SUPABASE_URL and SUPABASE_ANON_KEY as variables or secrets, and add ANTHROPIC_MODEL only if you need a different model.
+
+The Wrangler file does not add a domain, route, or DNS record. Do not run npm run deploy until the existing Worker name and account are confirmed.
+
+## Netlify compatibility
+
+netlify.toml and netlify/functions/judge.js remain available for the repository's earlier Netlify setup. The browser keeps the existing judging URL, so either backend can serve the request without changing the client endpoint.
+
+## Security and behavior notes
+
+- The Anthropic key is read only by the server-side handler.
+- The Worker validates the Supabase access token before sending a prompt to Anthropic.
+- Judging prompts are limited to 60,000 characters and returned score dimensions are validated from 1 to 10.
+- The browser stores anonymous sessions locally. Signing in loads that account's cloud history and custom motions.
+- Speech recognition depends on browser support and microphone permission.
+- The judging endpoint currently has request size and authentication checks. Add account-level rate limiting before a large public launch.

@@ -1,9 +1,17 @@
 {
-  "name": "debate-room",
-  "version": "1.0.0",
+  "name": "have-a-break",
+  "version": "2.0.0",
   "private": true,
-  "description": "Debate practice website with Supabase accounts and AI adjudication",
-  "scripts": { "dev": "netlify dev" },
+  "description": "Have a Break debate practice with Supabase accounts and AI adjudication",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:netlify": "netlify dev",
+    "deploy": "wrangler deploy"
+  },
   "dependencies": {},
-  "devDependencies": { "netlify-cli": "^23.0.0" }
+  "devDependencies": {
+    "netlify-cli": "^23.0.0",
+    "wrangler": "^4.171.0"
+  }
 }
+
